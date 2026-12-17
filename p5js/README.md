@@ -182,7 +182,7 @@ tool's generic entry point, not tied to one project.)
 
 No generator scripts anymore, and no checked-in layout files either -
 **Circle (Custom)**, **Hex (Custom)**, **Matrix (Custom)**, **Strip
-(Custom)**, **Cube (Custom)**, and **Triangle (Custom)** in the Layout
+(Custom)**, **Sunflower (Custom)**, **Cube (Custom)**, and **Triangle (Custom)** in the Layout
 dropdown build any size live (see below). Every project page below that links to a Matrix
 (Custom) build (project pages named `led_*`, from when these were still
 checked-in files with that naming convention) -
@@ -218,6 +218,29 @@ Draws each ring as its own closed loop, not connected to the center or to
 any other ring - unlike Hex/Matrix/Triangle's straight rows, consecutive
 points around a ring are never collinear, so there's no run of edges to
 merge into fewer, longer lines the way `collinearLines()` does for those.
+
+## Sunflower (Custom)
+
+Builds a sunflower head live (Vogel's model): LED `n` turns the golden
+angle, 137.5°, further round than LED `n-1` and sits at radius `sqrt(n)`,
+so the LEDs spread evenly over the disc and number from the center outward
+in the order they grow. N is picked from the Fibonacci numbers 13 to 377
+(default 89), which close the outer edge cleanly; `?builder=sunflower&count=`
+takes the same numbers. The LED size follows the spacing, up to the other
+builders' size.
+
+Draws both families of spirals a sunflower shows, one turning each way:
+LED `n` is joined to the nearest of `n+1`, `n+3`, `n+8`, `n+21`, ... and to
+the nearest of `n+2`, `n+5`, `n+13`, `n+34`, ... (every other Fibonacci
+number). The nearest offset grows outward, so the number of spirals steps
+up from the center to the rim, as in a real flower. At the rim a line is
+left out when its LED would lie past the last one, rather than settling for
+a far one.
+
+Symmetry uses one family only, since every LED lies on a spiral of each and
+a symmetry group has to be a partition: the offset the lines use most (13
+at N=89) splits the LEDs into that many spiral arms (`n`, `n+13`, `n+26`,
+...), and clicking an LED toggles its whole arm.
 
 ## Hex (Custom)
 
@@ -368,7 +391,7 @@ from (see "Cube (Custom)" above) never had a `symmetry` key either.
   state - a cycle, not just a pair (hex/circle layouts have up to 12-way
   symmetry near the center, a rectangular grid up to 8-way - see "Symmetry,
   for the six builders" above). Omitted entirely when no LED has a partner
-  (Cube (Custom) only, among the six live builders).
+  (Cube (Custom) only, among the seven live builders).
 - `lines` - optional. Each entry is a `[i0, i1]` pair of 0-based LED indices
   to draw a connecting wire between. Cube (Custom) needs it because the
   cube isn't a flat convex shape, so the physical wiring can't be inferred

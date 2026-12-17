@@ -124,6 +124,20 @@ function tbNumberInput(id, { min, max, value }) {
 	return el;
 }
 
+// A <select> of fixed choices; options is a list of values, each shown as its own text.
+function tbSelect(id, { options, value }) {
+	const el = document.createElement('select');
+	el.id = id;
+	for (const v of options) {
+		const option = document.createElement('option');
+		option.value = v;
+		option.textContent = v;
+		el.appendChild(option);
+	}
+	el.value = value;
+	return el;
+}
+
 // Returns { wrapper, input } - wrapper is the <label class="tb-checkbox"> to append into a
 // tb-group, input is the actual checkbox (read its .checked in build()).
 function tbCheckbox(id, labelText, { checked = false, title } = {}) {
